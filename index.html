@@ -3,170 +3,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minha Rotina - Semestre</title>
+    <title>Rotina Interativa - Semestre</title>
     <style>
         :root {
-            --primary: #1d4ed8;
-            --primary-light: #eff6ff;
-            --success: #16a34a;
-            --danger: #dc2626;
-            --warning: #ca8a04;
-            --dark: #1e293b;
-            --gray: #64748b;
-            --light: #f8fafc;
-            --white: #ffffff;
-            --border: #e2e8f0;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --timeline-line: #cbd5e1;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, sans-serif;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            background-color: var(--light);
-            color: var(--dark);
+            background-color: var(--bg-color);
+            color: var(--text-main);
             line-height: 1.6;
             padding: 20px;
         }
 
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
         header {
             text-align: center;
-            margin-bottom: 30px;
-            padding: 20px;
-            background-color: var(--primary);
-            color: var(--white);
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
         }
 
         header h1 {
+            color: var(--primary);
             font-size: 2rem;
             margin-bottom: 5px;
         }
 
         header p {
+            color: var(--text-muted);
             font-size: 1.1rem;
-            opacity: 0.9;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
+        /* Sistema de Abas (Botões) */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
         }
 
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-
-        .card {
-            background: var(--white);
-            border-radius: 12px;
-            padding: 20px;
+        .tab-btn {
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            border: 1px solid var(--border);
         }
 
-        .card h2 {
+        .tab-btn:hover {
+            background-color: var(--border-color);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Conteúdo das Abas */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .day-title {
+            font-size: 1.5rem;
             color: var(--primary);
-            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Linha do Tempo (Timeline) */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: var(--timeline-line);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            background: var(--card-bg);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            border: 3px solid var(--bg-color);
+        }
+
+        .time {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .activity {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .details {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-left: 20px;
+        }
+
+        .details li {
+            margin-bottom: 3px;
+        }
+
+        /* Resumo Card */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .summary-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .summary-card h3 {
+            color: var(--primary);
             margin-bottom: 15px;
             display: flex;
             align-items: center;
             gap: 8px;
-            border-bottom: 2px solid var(--primary-light);
-            padding-bottom: 10px;
         }
-
-        ul {
-            list-style-type: none;
+        
+        .summary-card ul {
+            list-style: none;
         }
-
-        ul li {
-            margin-bottom: 8px;
+        
+        .summary-card ul li {
+            margin-bottom: 10px;
+            padding-left: 25px;
             position: relative;
-            padding-left: 20px;
         }
-
-        ul li::before {
-            content: "•";
-            color: var(--primary);
+        
+        .summary-card ul li::before {
+            content: '📌';
             position: absolute;
             left: 0;
-            font-weight: bold;
+            font-size: 1rem;
         }
 
-        .badge {
-            display: inline-block;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            color: var(--white);
-        }
-        .bg-success { background-color: var(--success); }
-        .bg-danger { background-color: var(--danger); }
-        .bg-warning { background-color: var(--warning); }
-        .bg-primary { background-color: var(--primary); }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-            font-size: 0.9rem;
-        }
-
-        table th, table td {
-            padding: 10px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-
-        table th {
-            background-color: var(--primary-light);
-            color: var(--primary);
-        }
-
-        .schedule-day {
-            background-color: var(--primary-light);
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-
-        .schedule-day h3 {
-            color: var(--primary);
-            margin-bottom: 10px;
-            font-size: 1.1rem;
-            border-bottom: 1px solid rgba(0,0,0,0.1);
-            padding-bottom: 5px;
-        }
-
-        .time-block {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 5px;
-            font-size: 0.95rem;
-        }
-
-        .time-label { font-weight: bold; width: 110px;}
-
-        .highlight { font-weight: bold; color: var(--primary); }
-
-        @media (max-width: 768px) {
-            .grid-2 { grid-template-columns: 1fr; }
+        @media (max-width: 600px) {
+            .tab-btn {
+                flex: 1 1 30%;
+                text-align: center;
+                font-size: 0.9rem;
+                padding: 8px;
+            }
         }
     </style>
 </head>
@@ -174,131 +227,209 @@
 
 <div class="container">
     <header>
-        <h1>🎯 Meu Planejamento - Semestre</h1>
-        <p>Engenharia de Produção (UNIFEI) | Estágio | WellHub</p>
+        <h1>🗓️ Meu Mini Site da Rotina</h1>
+        <p>Engenharia de Produção | Estágio | Academia</p>
     </header>
 
-    <div class="grid-3">
-        <!-- Perfil e Metas -->
-        <div class="card">
-            <h2>👤 Perfil & Metas</h2>
-            <ul>
-                <li><span class="highlight">Altura:</span> 1,80 m | <span class="highlight">Peso Atual:</span> 95–96 kg</li>
-                <li><span class="highlight">Meta:</span> 70 kg (redução gradual)</li>
-                <li><span class="highlight">Estágio:</span> 30 horas semanais</li>
-                <li><span class="highlight">Curto Prazo:</span> Consistência, estudar de forma contínua e controlar gastos.</li>
-                <li><span class="highlight">Médio Prazo:</span> Emagrecer, melhorar físico, bom desempenho na Engenharia.</li>
-            </ul>
-        </div>
+    <!-- Botões de Navegação -->
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'Segunda')">Seg</button>
+        <button class="tab-btn" onclick="openTab(event, 'Terca')">Ter</button>
+        <button class="tab-btn" onclick="openTab(event, 'Quarta')">Qua</button>
+        <button class="tab-btn" onclick="openTab(event, 'Quinta')">Qui</button>
+        <button class="tab-btn" onclick="openTab(event, 'Sexta')">Sex</button>
+        <button class="tab-btn" onclick="openTab(event, 'Sabado')">Sáb</button>
+        <button class="tab-btn" onclick="openTab(event, 'Domingo')">Dom</button>
+        <button class="tab-btn" style="background-color: #1e293b; color: white;" onclick="openTab(event, 'Resumo')">📊 Resumo</button>
+    </nav>
 
-        <!-- Saúde e Alimentação -->
-        <div class="card">
-            <h2>🍽️ Alimentação (Meta: ~2.200 kcal)</h2>
-            <ul>
-                <li><span class="highlight">Macros:</span> 170g Prot | 200g Carb | 60g Gord</li>
-                <li><span class="highlight">Café:</span> 2 ovos + pão + café + fruta (Seg/Qua). No estágio: Pão com manteiga + café (reduzir açúcar aos poucos).</li>
-                <li><span class="highlight">RU Almoço (11h-14h):</span> Foco em saladas, proteínas e pouco carbo.</li>
-                <li><span class="highlight">Lanche:</span> Iogurte, fruta, sanduíche ou ovos.</li>
-                <li><span class="highlight">RU Jantar:</span> (18h-21h).</li>
-            </ul>
-        </div>
-
-        <!-- Academia e Sono -->
-        <div class="card">
-            <h2>🏋️ Academia & 😴 Sono</h2>
-            <ul>
-                <li><span class="badge bg-success">Segunda</span> <span class="badge bg-danger">Terça (Cheio)</span></li>
-                <li><span class="badge bg-success">Quarta</span> <span class="badge bg-warning">Quinta (Opcional)</span></li>
-                <li><span class="badge bg-success">Sexta</span> <span class="badge bg-success">Sábado</span></li>
-                <li><span class="highlight">Domingo:</span> Caminhada/Cardio leve.</li>
-                <li><span class="highlight">Sono:</span> 7 a 8 horas. Dias de acordar 5h30 (Ter, Qui, Sex) dormir às 22h30.</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- Cronograma da Semana -->
-    <div class="card" style="margin-bottom: 20px;">
-        <h2>📅 Rotina Diária de Horários</h2>
-        <div class="grid-3">
-            
-            <div class="schedule-day">
-                <h3>Segunda-feira <span class="badge bg-success">Treino</span></h3>
-                <div class="time-block"><span class="time-label">12h às 18h:</span> <span>Estágio</span></div>
-                <div class="time-block"><span class="time-label">Aulas:</span> <span>Livre (Foco em Estudos à noite)</span></div>
+    <main>
+        <!-- SEGUNDA-FEIRA -->
+        <div id="Segunda" class="tab-content active">
+            <h2 class="day-title">📅 Segunda-feira</h2>
+            <div class="timeline">
+                <div class="timeline-item"><span class="time">07h30</span><div class="activity">⏰ Acordar</div></div>
+                <div class="timeline-item"><span class="time">07h30 – 08h00</span><div class="activity">🛏️ Higiene pessoal</div></div>
+                <div class="timeline-item"><span class="time">08h00 – 08h30</span><div class="activity">🍳 Café da manhã</div><ul class="details"><li>2 ovos, 2 fatias de pão integral (ou 1 francês), café com leite, 1 fruta</li></ul></div>
+                <div class="timeline-item"><span class="time">08h30 – 10h00</span><div class="activity">📚 Estudo</div><ul class="details"><li>Resolver listas, revisar conteúdos, antecipar trabalhos</li></ul></div>
+                <div class="timeline-item"><span class="time">10h00 – 11h15</span><div class="activity">🏋️ Academia</div><ul class="details"><li>Musculação + 20 min cardio</li></ul></div>
+                <div class="timeline-item"><span class="time">11h15 – 11h45</span><div class="activity">🚿 Banho</div></div>
+                <div class="timeline-item"><span class="time">11h45 – 12h00</span><div class="activity">🚌 Deslocamento</div><ul class="details"><li>Ônibus circular</li></ul></div>
+                <div class="timeline-item"><span class="time">12h00 – 18h00</span><div class="activity">💼 Estágio</div></div>
+                <div class="timeline-item"><span class="time">18h00 – 18h30</span><div class="activity">🚌 Volta para casa</div></div>
+                <div class="timeline-item"><span class="time">18h30 – 19h00</span><div class="activity">🥪 Café da tarde</div></div>
+                <div class="timeline-item"><span class="time">19h00 – 21h30</span><div class="activity">📚 Estudo</div></div>
+                <div class="timeline-item"><span class="time">21h30 – 22h30</span><div class="activity">🎮 Descanso</div></div>
+                <div class="timeline-item"><span class="time">22h30</span><div class="activity">😴 Dormir</div></div>
             </div>
-
-            <div class="schedule-day">
-                <h3>Terça-feira <span class="badge bg-danger">Descanso</span></h3>
-                <div class="time-block"><span class="time-label">07h às 13h:</span> <span>Estágio</span></div>
-                <div class="time-block"><span class="time-label">13h30 às 17h35:</span> <span>Faculdade</span></div>
-                <div class="time-block"><span class="time-label">19h00 às 22h40:</span> <span>Faculdade</span></div>
-            </div>
-
-            <div class="schedule-day">
-                <h3>Quarta-feira <span class="badge bg-success">Treino</span></h3>
-                <div class="time-block"><span class="time-label">12h às 18h:</span> <span>Estágio</span></div>
-                <div class="time-block"><span class="time-label">19h00 às 20h40:</span> <span>Faculdade</span></div>
-                <div class="time-block"><span class="time-label">Estudos:</span> <span>Antes/Depois da aula</span></div>
-            </div>
-
-            <div class="schedule-day">
-                <h3>Quinta-feira <span class="badge bg-warning">Treino Opcional</span></h3>
-                <div class="time-block"><span class="time-label">07h às 13h:</span> <span>Estágio</span></div>
-                <div class="time-block"><span class="time-label">15h45 às 17h35:</span> <span>Faculdade</span></div>
-                <div class="time-block"><span class="time-label">21h00 às 22h40:</span> <span>Faculdade</span></div>
-                <div class="time-block"><span class="time-label">Estudos:</span> <span>Entre as aulas</span></div>
-            </div>
-
-            <div class="schedule-day">
-                <h3>Sexta-feira <span class="badge bg-success">Treino</span></h3>
-                <div class="time-block"><span class="time-label">07h às 10h:</span> <span>Estágio</span></div>
-                <div class="time-block"><span class="time-label">10h10 às 12h:</span> <span>Faculdade</span></div>
-                <div class="time-block"><span class="time-label">13h às 16h:</span> <span>Estágio</span></div>
-                <div class="time-block"><span class="time-label">19h00 às 20h40:</span> <span>Faculdade</span></div>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- Transporte e Finanças -->
-    <div class="grid-2">
-        <div class="card">
-            <h2>🚌 Logística e Regras de Transporte</h2>
-            <ul>
-                <li><span class="highlight">Ônibus Escolar (Gratuito):</span> 06h10, 13h, 18h (Ida) | 13h, 18h, 22h40 (Volta). Sempre priorizar!</li>
-                <li><span class="highlight">Circular (R$ 4,00):</span> Casa ↔ Estágio.</li>
-                <li><span class="highlight">Motoboy (R$ 12,00):</span> Estágio ↔ UNIFEI (Apenas sem linha disponível).</li>
-                <li><span class="highlight">Regra de Ouro:</span> Estudar na biblioteca da UNIFEI nos horários vagos em vez de voltar para casa.</li>
-            </ul>
         </div>
 
-        <div class="card">
-            <h2>💵 Planejamento Financeiro (Transporte)</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Dia</th>
-                        <th>Gasto (R$)</th>
-                        <th>Auxílio (R$)</th>
-                        <th>Saldo Diário</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>Segunda</td><td>R$ 8,00</td><td>R$ 12,00</td><td style="color: green;">+ R$ 4,00</td></tr>
-                    <tr><td>Terça</td><td>R$ 16,00</td><td>R$ 12,00</td><td style="color: red;">- R$ 4,00</td></tr>
-                    <tr><td>Quarta</td><td>R$ 8,00</td><td>R$ 12,00</td><td style="color: green;">+ R$ 4,00</td></tr>
-                    <tr><td>Quinta</td><td>R$ 16,00</td><td>R$ 12,00</td><td style="color: red;">- R$ 4,00</td></tr>
-                    <tr><td>Sexta</td><td>R$ 28,00</td><td>R$ 12,00</td><td style="color: red;">- R$ 16,00</td></tr>
-                </tbody>
-            </table>
-            <p style="margin-top: 15px; font-weight: bold; text-align: right;">
-                Déficit Semanal: <span style="color: red;">R$ 16,00</span><br>
-                Déficit Mensal: <span style="color: red;">R$ 64,00</span>
-            </p>
+        <!-- TERÇA-FEIRA -->
+        <div id="Terca" class="tab-content">
+            <h2 class="day-title">📅 Terça-feira</h2>
+            <div class="timeline">
+                <div class="timeline-item"><span class="time">05h30</span><div class="activity">⏰ Acordar e Higiene</div></div>
+                <div class="timeline-item"><span class="time">06h00 – 06h20</span><div class="activity">☕ Preparação</div></div>
+                <div class="timeline-item"><span class="time">06h30</span><div class="activity">🚌 Ônibus circular</div></div>
+                <div class="timeline-item"><span class="time">07h00 – 13h00</span><div class="activity">💼 Estágio</div><ul class="details"><li>Café fornecido: Pão francês com manteiga + café com leite</li></ul></div>
+                <div class="timeline-item"><span class="time">13h00</span><div class="activity">🛵 Motoboy até a UNIFEI</div></div>
+                <div class="timeline-item"><span class="time">13h15 – 13h30</span><div class="activity">🍽️ Almoço no RU</div></div>
+                <div class="timeline-item"><span class="time">13h30 – 15h20</span><div class="activity">🎓 Aula</div></div>
+                <div class="timeline-item"><span class="time">15h20 – 15h45</span><div class="activity">☕ Intervalo</div></div>
+                <div class="timeline-item"><span class="time">15h45 – 17h35</span><div class="activity">🎓 Aula</div></div>
+                <div class="timeline-item"><span class="time">17h35 – 18h45</span><div class="activity">📚 Biblioteca</div><ul class="details"><li>Revisão das aulas e exercícios</li></ul></div>
+                <div class="timeline-item"><span class="time">18h45 – 19h00</span><div class="activity">🍽️ Jantar no RU</div></div>
+                <div class="timeline-item"><span class="time">19h00 – 20h40</span><div class="activity">🎓 Aula</div></div>
+                <div class="timeline-item"><span class="time">20h40 – 21h00</span><div class="activity">☕ Intervalo</div></div>
+                <div class="timeline-item"><span class="time">21h00 – 22h40</span><div class="activity">🎓 Aula</div></div>
+                <div class="timeline-item"><span class="time">22h40</span><div class="activity">🚌 Ônibus escolar</div></div>
+                <div class="timeline-item"><span class="time">23h20</span><div class="activity">😴 Dormir</div></div>
+            </div>
         </div>
-    </div>
 
+        <!-- QUARTA-FEIRA -->
+        <div id="Quarta" class="tab-content">
+            <h2 class="day-title">📅 Quarta-feira</h2>
+            <div class="timeline">
+                <div class="timeline-item"><span class="time">07h30</span><div class="activity">⏰ Acordar</div></div>
+                <div class="timeline-item"><span class="time">08h00</span><div class="activity">🍳 Café da manhã</div></div>
+                <div class="timeline-item"><span class="time">08h30 – 09h45</span><div class="activity">📚 Estudo</div></div>
+                <div class="timeline-item"><span class="time">10h00 – 11h15</span><div class="activity">🏋️ Academia</div></div>
+                <div class="timeline-item"><span class="time">11h15 – 11h45</span><div class="activity">🚿 Banho</div></div>
+                <div class="timeline-item"><span class="time">11h45</span><div class="activity">🚌 Ônibus circular</div></div>
+                <div class="timeline-item"><span class="time">12h00 – 18h00</span><div class="activity">💼 Estágio</div></div>
+                <div class="timeline-item"><span class="time">18h00 – 18h45</span><div class="activity">🍽️ Jantar no RU</div></div>
+                <div class="timeline-item"><span class="time">19h00 – 20h40</span><div class="activity">🎓 Aula</div></div>
+                <div class="timeline-item"><span class="time">20h40 – 22h30</span><div class="activity">📚 Biblioteca</div></div>
+                <div class="timeline-item"><span class="time">22h40</span><div class="activity">🚌 Ônibus escolar</div></div>
+                <div class="timeline-item"><span class="time">23h20</span><div class="activity">😴 Dormir</div></div>
+            </div>
+        </div>
+
+        <!-- QUINTA-FEIRA -->
+        <div id="Quinta" class="tab-content">
+            <h2 class="day-title">📅 Quinta-feira</h2>
+            <div class="timeline">
+                <div class="timeline-item"><span class="time">05h30</span><div class="activity">⏰ Acordar</div></div>
+                <div class="timeline-item"><span class="time">06h30</span><div class="activity">🚌 Ônibus circular</div></div>
+                <div class="timeline-item"><span class="time">07h00 – 13h00</span><div class="activity">💼 Estágio</div><ul class="details"><li>Café da manhã no local</li></ul></div>
+                <div class="timeline-item"><span class="time">13h00</span><div class="activity">🛵 Motoboy</div></div>
+                <div class="timeline-item"><span class="time">13h15 – 14h00</span><div class="activity">🍽️ Almoço no RU</div></div>
+                <div class="timeline-item"><span class="time">14h00 – 15h20</span><div class="activity">📚 Biblioteca</div></div>
+                <div class="timeline-item"><span class="time">15h45 – 17h35</span><div class="activity">🎓 Aula</div></div>
+                <div class="timeline-item"><span class="time">17h35 – 18h00</span><div class="activity">🚶 Descanso</div></div>
+                <div class="timeline-item"><span class="time">18h00 – 18h45</span><div class="activity">🍽️ Jantar no RU</div></div>
+                <div class="timeline-item"><span class="time">19h00 – 20h45</span><div class="activity">📚 Estudo</div></div>
+                <div class="timeline-item"><span class="time">21h00 – 22h40</span><div class="activity">🎓 Aula</div></div>
+                <div class="timeline-item"><span class="time">22h40</span><div class="activity">🚌 Ônibus escolar</div></div>
+                <div class="timeline-item"><span class="time">23h20</span><div class="activity">😴 Dormir</div></div>
+            </div>
+        </div>
+
+        <!-- SEXTA-FEIRA -->
+        <div id="Sexta" class="tab-content">
+            <h2 class="day-title">📅 Sexta-feira</h2>
+            <div class="timeline">
+                <div class="timeline-item"><span class="time">05h30</span><div class="activity">⏰ Acordar</div></div>
+                <div class="timeline-item"><span class="time">06h30</span><div class="activity">🚌 Ônibus circular</div></div>
+                <div class="timeline-item"><span class="time">07h00 – 10h00</span><div class="activity">💼 Estágio</div></div>
+                <div class="timeline-item"><span class="time">10h00</span><div class="activity">🛵 Motoboy</div></div>
+                <div class="timeline-item"><span class="time">10h10 – 12h00</span><div class="activity">🎓 Aula</div></div>
+                <div class="timeline-item"><span class="time">12h00 – 12h40</span><div class="activity">🍽️ Almoço no RU</div></div>
+                <div class="timeline-item"><span class="time">13h00</span><div class="activity">🛵 Motoboy</div></div>
+                <div class="timeline-item"><span class="time">13h00 – 16h00</span><div class="activity">💼 Estágio</div></div>
+                <div class="timeline-item"><span class="time">16h00 – 16h30</span><div class="activity">🚶 Deslocamento até a academia</div></div>
+                <div class="timeline-item"><span class="time">16h30 – 17h45</span><div class="activity">🏋️ Academia</div></div>
+                <div class="timeline-item"><span class="time">17h45 – 18h00</span><div class="activity">🚿 Banho</div></div>
+                <div class="timeline-item"><span class="time">18h00 – 18h45</span><div class="activity">🍽️ Jantar no RU</div></div>
+                <div class="timeline-item"><span class="time">19h00 – 20h40</span><div class="activity">🎓 Aula</div></div>
+                <div class="timeline-item"><span class="time">20h40 – 22h40</span><div class="activity">📚 Biblioteca</div><ul class="details"><li>Revisão, trabalhos ou descanso aguardando ônibus</li></ul></div>
+                <div class="timeline-item"><span class="time">22h40</span><div class="activity">🚌 Ônibus escolar</div></div>
+                <div class="timeline-item"><span class="time">23h20</span><div class="activity">😴 Dormir</div></div>
+            </div>
+        </div>
+
+        <!-- SÁBADO -->
+        <div id="Sabado" class="tab-content">
+            <h2 class="day-title">📅 Sábado</h2>
+            <div class="timeline">
+                <div class="timeline-item"><span class="time">08h00</span><div class="activity">⏰ Acordar</div></div>
+                <div class="timeline-item"><span class="time">08h30</span><div class="activity">🍳 Café da manhã</div></div>
+                <div class="timeline-item"><span class="time">09h30 – 11h00</span><div class="activity">🏋️ Academia</div><ul class="details"><li>Treino mais intenso</li></ul></div>
+                <div class="timeline-item"><span class="time">11h00 – 12h00</span><div class="activity">🚿 Banho e descanso</div></div>
+                <div class="timeline-item"><span class="time">Tarde</span><div class="activity">🎮 Lazer</div><ul class="details"><li>Família, amigos ou descanso</li></ul></div>
+                <div class="timeline-item"><span class="time">Noite</span><div class="activity">🍕 Refeição livre</div><ul class="details"><li>Com moderação (opcional)</li></ul></div>
+            </div>
+        </div>
+
+        <!-- DOMINGO -->
+        <div id="Domingo" class="tab-content">
+            <h2 class="day-title">📅 Domingo</h2>
+            <div class="timeline">
+                <div class="timeline-item"><span class="time">08h30</span><div class="activity">⏰ Acordar</div></div>
+                <div class="timeline-item"><span class="time">09h00</span><div class="activity">🍳 Café da manhã</div></div>
+                <div class="timeline-item"><span class="time">10h00 – 10h45</span><div class="activity">🚶 Caminhada ou cardio leve</div></div>
+                <div class="timeline-item"><span class="time">Restante do dia</span><div class="activity">😌 Descanso</div></div>
+                <div class="timeline-item"><span class="time">19h00 – 19h30</span><div class="activity">🎒 Preparação para a semana</div><ul class="details"><li>Mochila, roupas e materiais</li></ul></div>
+                <div class="timeline-item"><span class="time">22h00</span><div class="activity">😴 Dormir</div></div>
+            </div>
+        </div>
+
+        <!-- RESUMO -->
+        <div id="Resumo" class="tab-content">
+            <h2 class="day-title">📚 Resumo da Rotina Semanal</h2>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>🎯 Metas Principais</h3>
+                    <ul>
+                        <li><strong>Estágio:</strong> 30 horas por semana.</li>
+                        <li><strong>Aulas:</strong> Conforme grade da UNIFEI.</li>
+                        <li><strong>Estudo:</strong> 15 a 20 horas extras semanais.</li>
+                        <li><strong>Sono:</strong> 7 a 8 horas por noite.</li>
+                    </ul>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>🏋️ Saúde e Alimentação</h3>
+                    <ul>
+                        <li><strong>Academia:</strong> 4 a 5 treinos semanais.</li>
+                        <li><strong>Alimentação:</strong> Foco no Restaurante Universitário.</li>
+                        <li><strong>Refeição Livre:</strong> Sábado à noite (com moderação).</li>
+                    </ul>
+                </div>
+
+                <div class="summary-card">
+                    <h3>🚌 Logística</h3>
+                    <ul>
+                        <li>Prioridade absoluta para o <strong>ônibus escolar</strong>.</li>
+                        <li>Motoboy apenas quando estritamente necessário (estágio ↔ universidade).</li>
+                        <li>Usar a biblioteca para evitar deslocamentos desnecessários.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
 </div>
+
+<script>
+    function openTab(evt, tabName) {
+        // Esconder todos os conteúdos de abas
+        var tabContents = document.getElementsByClassName("tab-content");
+        for (var i = 0; i < tabContents.length; i++) {
+            tabContents[i].classList.remove("active");
+        }
+
+        // Remover classe active de todos os botões
+        var tabBtns = document.getElementsByClassName("tab-btn");
+        for (var i = 0; i < tabBtns.length; i++) {
+            tabBtns[i].classList.remove("active");
+        }
+
+        // Mostrar a aba atual e adicionar classe active ao botão clicado
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
 
 </body>
 </html>
