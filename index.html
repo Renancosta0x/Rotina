@@ -8,12 +8,15 @@
         :root {
             --primary: #2563eb;
             --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
             --bg-color: #f8fafc;
             --card-bg: #ffffff;
             --text-main: #1e293b;
             --text-muted: #64748b;
             --border-color: #e2e8f0;
             --timeline-line: #cbd5e1;
+            --success: #16a34a;
+            --danger: #dc2626;
         }
 
         * {
@@ -82,6 +85,17 @@
             color: #ffffff;
             border-color: var(--primary);
             box-shadow: 0 4px 6px rgba(37, 99, 235, 0.3);
+        }
+
+        .tab-btn.special-tab {
+            background-color: #1e293b; 
+            color: white; 
+            border-color: #1e293b;
+        }
+        
+        .tab-btn.special-tab.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
         }
 
         /* Conteúdo das Abas */
@@ -173,11 +187,12 @@
             margin-bottom: 3px;
         }
 
-        /* Resumo Card */
+        /* Resumo Card & Grids */
         .summary-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
+            margin-bottom: 20px;
         }
 
         .summary-card {
@@ -194,6 +209,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            font-size: 1.2rem;
         }
         
         .summary-card ul {
@@ -213,6 +229,50 @@
             font-size: 1rem;
         }
 
+        .full-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .full-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* Estilos de Tabelas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            background-color: var(--card-bg);
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        table th {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .text-green { color: var(--success); font-weight: bold; }
+        .text-red { color: var(--danger); font-weight: bold; }
+
         @media (max-width: 600px) {
             .tab-btn {
                 flex: 1 1 30%;
@@ -228,7 +288,7 @@
 <div class="container">
     <header>
         <h1>🗓️ Meu Mini Site da Rotina</h1>
-        <p>Engenharia de Produção | Estágio | Academia</p>
+        <p>Engenharia de Produção | Estágio | Academia | Planejamento</p>
     </header>
 
     <!-- Botões de Navegação -->
@@ -240,7 +300,8 @@
         <button class="tab-btn" onclick="openTab(event, 'Sexta')">Sex</button>
         <button class="tab-btn" onclick="openTab(event, 'Sabado')">Sáb</button>
         <button class="tab-btn" onclick="openTab(event, 'Domingo')">Dom</button>
-        <button class="tab-btn" style="background-color: #1e293b; color: white;" onclick="openTab(event, 'Resumo')">📊 Resumo</button>
+        <button class="tab-btn special-tab" onclick="openTab(event, 'Transporte')">🚌 Transporte</button>
+        <button class="tab-btn special-tab" onclick="openTab(event, 'Resumo')">📊 Resumo</button>
     </nav>
 
     <main>
@@ -372,6 +433,119 @@
                 <div class="timeline-item"><span class="time">Restante do dia</span><div class="activity">😌 Descanso</div></div>
                 <div class="timeline-item"><span class="time">19h00 – 19h30</span><div class="activity">🎒 Preparação para a semana</div><ul class="details"><li>Mochila, roupas e materiais</li></ul></div>
                 <div class="timeline-item"><span class="time">22h00</span><div class="activity">😴 Dormir</div></div>
+            </div>
+        </div>
+        
+        <!-- TRANSPORTE -->
+        <div id="Transporte" class="tab-content">
+            <h2 class="day-title">🚌 Planejamento Completo do Transporte</h2>
+            <p style="margin-bottom: 25px; color: var(--text-muted);">
+                Planejamento elaborado considerando a rotina de estágio, faculdade na UNIFEI, horários dos ônibus disponíveis, uso do motoboy e o auxílio-transporte recebido no estágio (<strong>R$ 12,00 por dia</strong>).
+            </p>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>🚍 Ônibus Escolar (Gratuito)</h3>
+                    <p style="margin-bottom: 10px;">Prioridade máxima. Uso entre Bairro e UNIFEI.</p>
+                    <p><strong>Ida p/ UNIFEI:</strong> 06h10 | 13h00 | 18h00</p>
+                    <p><strong>Volta p/ Casa:</strong> 13h00 | 18h00 | 22h40</p>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>🚌 Ônibus Circular</h3>
+                    <p style="margin-bottom: 10px;">Uso principal entre Casa ↔ Estágio.</p>
+                    <p><strong>Valor:</strong> R$ 4,00 / viagem (Total R$ 8,00 ida e volta)</p>
+                    <p><strong>Uso diário:</strong> Seg, Ter, Qua, Qui, Sex (nos horários do estágio).</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>🛵 Motoboy</h3>
+                    <p style="margin-bottom: 10px;">Uso apenas quando não há ônibus a tempo.</p>
+                    <p><strong>Valor:</strong> R$ 12,00 / viagem</p>
+                    <p><strong>Ter/Qui:</strong> Estágio → UNIFEI (13h)</p>
+                    <p><strong>Sexta:</strong> Estágio → UNIFEI (10h) | UNIFEI → Estágio (13h)</p>
+                </div>
+            </div>
+
+            <div class="full-card">
+                <h3>💸 Custos Diários e Comparação</h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Dia</th>
+                                <th>Transporte Utilizado</th>
+                                <th>Gasto Total</th>
+                                <th>Auxílio</th>
+                                <th>Diferença</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Segunda</strong></td>
+                                <td>Circular (ida) + Circular (volta)</td>
+                                <td>R$ 8,00</td>
+                                <td>R$ 12,00</td>
+                                <td class="text-green">+ R$ 4,00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Terça</strong></td>
+                                <td>Circular + Motoboy + Escolar</td>
+                                <td>R$ 16,00</td>
+                                <td>R$ 12,00</td>
+                                <td class="text-red">− R$ 4,00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quarta</strong></td>
+                                <td>Circular (ida) + Circular (volta)</td>
+                                <td>R$ 8,00</td>
+                                <td>R$ 12,00</td>
+                                <td class="text-green">+ R$ 4,00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quinta</strong></td>
+                                <td>Circular + Motoboy + Escolar</td>
+                                <td>R$ 16,00</td>
+                                <td>R$ 12,00</td>
+                                <td class="text-red">− R$ 4,00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sexta</strong></td>
+                                <td>Circular + Motoboy + Motoboy + Escolar</td>
+                                <td>R$ 28,00</td>
+                                <td>R$ 12,00</td>
+                                <td class="text-red">− R$ 16,00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>📊 Resumo Financeiro</h3>
+                    <p><strong>Semanal:</strong></p>
+                    <ul>
+                        <li>Gasto: R$ 76,00</li>
+                        <li>Auxílio: R$ 60,00</li>
+                        <li><span class="text-red">Complemento: R$ 16,00</span></li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Estimativa Mensal (4 sem.):</strong></p>
+                    <ul>
+                        <li>Gasto: R$ 304,00</li>
+                        <li>Auxílio: R$ 240,00</li>
+                        <li><span class="text-red">Complemento: R$ 64,00</span></li>
+                    </ul>
+                </div>
+
+                <div class="summary-card">
+                    <h3>✅ Estratégia de Uso</h3>
+                    <ul>
+                        <li><strong>Priorizar o Escolar:</strong> Sempre use para Casa ↔ UNIFEI (Gratuito).</li>
+                        <li><strong>Circular sob medida:</strong> Apenas para Casa ↔ Estágio.</li>
+                        <li><strong>Motoboy como exceção:</strong> Apenas para Estágio ↔ UNIFEI quando a aula for colada no fim do expediente.</li>
+                    </ul>
+                </div>
             </div>
         </div>
 
